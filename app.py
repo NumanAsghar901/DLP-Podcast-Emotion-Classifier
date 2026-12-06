@@ -351,3 +351,6 @@ if metric is not None:
         f"Notebook-recorded macro-F1: {metric:.3f}. "
         "Treat predictions cautiously; performance varies by class and transcript."
     )
+
+st.divider()
+st.markdown("Made with ❤️ by [Numan Asghar](https://portfolio-numanasghar.vercel.app/)")
