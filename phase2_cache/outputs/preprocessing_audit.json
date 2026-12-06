@@ -1,0 +1,36 @@
+{
+  "total_unique_clips": 50319,
+  "total_unique_episodes": 306,
+  "episodes_per_split": {
+    "test": 46,
+    "train": 214,
+    "val": 46
+  },
+  "clips_per_split": {
+    "train": 35182,
+    "test": 8011,
+    "val": 7126
+  },
+  "empty_transcript_clips": 368,
+  "clean_urdu_text_clips": 48523,
+  "corrupted_text_clips": 1417,
+  "whisper_loop_clips": 1520,
+  "valid_human_12_clips": 49427,
+  "valid_llm_7_clips": 50034,
+  "valid_genre_episodes": 263,
+  "genre_episode_counts": {
+    "Politics": 121,
+    "null": 43,
+    "Business": 40,
+    "Social Cultural issues": 31,
+    "Showbiz": 26,
+    "Religious": 14,
+    "Crime": 10,
+    "Health": 9,
+    "Sports": 4,
+    "Information Technology": 3,
+    "Music": 2,
+    "Education": 2,
+    "Traveling": 1
+  }
+}

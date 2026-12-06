@@ -1,0 +1,5 @@
+streamlit>=1.40
+starlette>=0.46,<1.0
+torch>=2.2
+transformers>=4.40,<5
+hf_xet

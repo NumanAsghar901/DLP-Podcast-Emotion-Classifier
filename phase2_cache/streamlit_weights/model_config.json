@@ -1,0 +1,20 @@
+{
+  "encoder_name": "sentence-transformers/LaBSE",
+  "pooling": "mean",
+  "max_length": 256,
+  "id2label": {
+    "0": "neutral",
+    "1": "anger",
+    "2": "happy",
+    "3": "hopeful",
+    "4": "sad",
+    "5": "sarcastic",
+    "6": "contempt",
+    "7": "excited",
+    "8": "surprise",
+    "9": "sympathetic",
+    "10": "disgust",
+    "11": "fear"
+  },
+  "best_val_test_macro_f1": 0.14911241716845366
+}

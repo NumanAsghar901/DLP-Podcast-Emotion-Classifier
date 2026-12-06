@@ -1,0 +1,19 @@
+{
+  "raw_rows": 50861,
+  "blank_rows_dropped": 3,
+  "duplicate_rows_dropped": 539,
+  "clean_unique_rows": 50319,
+  "unique_episodes": 306,
+  "splits": {
+    "test": 46,
+    "train": 214,
+    "val": 46
+  },
+  "clean_urdu_clips": 48523,
+  "corrupted_text_clips": 1417,
+  "empty_text_clips": 368,
+  "whisper_loop_clips": 1520,
+  "valid_human_12_clips": 49427,
+  "valid_llm_7_clips": 50034,
+  "valid_genre_episodes": 263
+}
