@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent
 WEIGHTS_DIR = ROOT / "phase2_cache" / "streamlit_weights"
 CHECKPOINT_PATH = WEIGHTS_DIR / "emotion_classifier.pt"
 CONFIG_PATH = WEIGHTS_DIR / "model_config.json"
-REQUIRED_COLUMNS = ("start_s", "transcript")
+REQUIRED_COLUMNS = ("start_s",)
+TRANSCRIPT_COLUMNS = ("transcript", "human_transcript")
 BATCH_SIZE = 16
 
 st.set_page_config(page_title="Podcast Emotion Classifier", layout="wide")
@@ -113,17 +114,23 @@ def format_mmss(seconds: float) -> str:
 
 def validate_and_prepare_df(df: pd.DataFrame) -> tuple[pd.DataFrame | None, str | None]:
     missing = [col for col in REQUIRED_COLUMNS if col not in df.columns]
+    transcript_col = next((col for col in TRANSCRIPT_COLUMNS if col in df.columns), None)
+    if transcript_col is None:
+        missing.append("transcript (or human_transcript)")
+
     if missing:
         found = ", ".join(map(str, df.columns[:12]))
         if len(df.columns) > 12:
             found += ", ..."
         return None, (
             f"Missing required column(s): {', '.join(missing)}. "
-            f"Your CSV must include at least `start_s` and `transcript`. "
+            f"Your CSV must include at least `start_s` and `transcript` (or `human_transcript`). "
             f"Found columns: {found}"
         )
 
     out = df.copy()
+    if transcript_col != "transcript":
+        out["transcript"] = out[transcript_col]
     out["start_s"] = pd.to_numeric(out["start_s"], errors="coerce")
     invalid_time = int(out["start_s"].isna().sum())
     if invalid_time == len(out):
